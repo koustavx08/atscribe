@@ -7,6 +7,9 @@ export const AI_CONFIG = {
   // Fallback model (faster, lower cost)
   FALLBACK_MODEL: "nvidia/nemotron-3.5-super-vl:free",
   
+  // Whichever free model is available
+  LAST_RESORT_MODEL: "openrouter/free",
+  
   // Retry settings
   MAX_RETRIES: 3,
   RETRY_DELAY_BASE: 1000, // Base delay in milliseconds
