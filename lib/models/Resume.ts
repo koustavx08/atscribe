@@ -45,6 +45,7 @@ export interface IResume {
       technical: string[]
       soft: string[]
     }
+    summary?: string
     jobDescription: string
   }
   createdAt: Date
@@ -109,6 +110,7 @@ const ResumeSchema = new mongoose.Schema<IResume>(
         technical: [String],
         soft: [String],
       },
+      summary: String,
       jobDescription: String,
     },
   },

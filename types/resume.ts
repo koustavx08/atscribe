@@ -49,5 +49,6 @@ export interface ResumeData {
   experience: Experience[]
   projects: Project[]
   skills: Skills
+  summary: string
   jobDescription: string
 }

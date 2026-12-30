@@ -5,26 +5,16 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Download, FileText, Loader2 } from "lucide-react"
-import { PDFDownloadLink, Document, Page, Text, View, StyleSheet, Font } from '@react-pdf/renderer';
+import { PDFDownloadLink, Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
 import type { ResumeData } from "@/types/resume"
 
 interface ResumePDFExportProps {
   resumeData: ResumeData
 }
 
-// Register Arial font using a standard web font as a fallback (or provide your own font file URL)
-Font.register({
-  family: 'Arial',
-  fonts: [
-    {
-      src: 'https://fonts.gstatic.com/s/arial/v11/UqyNK9UOIntux_czAvDQx_Zc.ttf', // You may want to host your own or use a local font file
-    },
-  ],
-});
-
 const styles = StyleSheet.create({
   page: {
-    fontFamily: 'Arial',
+    fontFamily: 'Helvetica',
     fontSize: 11,
     padding: 32,
     color: '#222',
@@ -63,7 +53,7 @@ const ResumePDF = ({ data }: { data: ResumeData }) => {
       technical: Array.isArray(data.skills?.technical) ? data.skills.technical : [],
       soft: Array.isArray(data.skills?.soft) ? data.skills.soft : []
     },
-    jobDescription: data.jobDescription || ''
+    summary: data.summary?.trim() || ''
   };
 
   return (
@@ -78,10 +68,10 @@ const ResumePDF = ({ data }: { data: ResumeData }) => {
             {safeData.personalInfo.website ? ` • ${safeData.personalInfo.website}` : ''}
           </Text>
         </View>
-        {safeData.jobDescription && (
+        {safeData.summary && (
           <View style={styles.section}>
             <Text style={styles.title}>Professional Summary</Text>
-            <Text>{safeData.jobDescription}</Text>
+            <Text>{safeData.summary}</Text>
           </View>
         )}
         {safeData.experience.length > 0 && (
