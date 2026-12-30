@@ -21,25 +21,37 @@ export const ResumeSectionChat: React.FC<ResumeSectionChatProps> = ({
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>(initialChatHistory);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const sendMessage = async () => {
-    if (!input.trim()) return;
+    if (!input.trim() || loading) return;
     setLoading(true);
-    const res = await fetch('/api/refine-section', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sectionType,
-        sectionContent,
-        chatHistory,
-        userMessage: input,
-      }),
-    });
-    const data = await res.json();
-    setChatHistory(data.chatHistory);
-    onUpdate(data.revisedContent, data.chatHistory);
-    setInput('');
-    setLoading(false);
+    setError('');
+    try {
+      const res = await fetch('/api/refine-section', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sectionType,
+          sectionContent,
+          chatHistory,
+          userMessage: input,
+        }),
+      });
+      if (!res.ok) {
+        throw new Error(
+          res.status === 401 ? 'Sign in to use the AI assistant.' : 'The AI request failed. Please try again.'
+        );
+      }
+      const data = await res.json();
+      setChatHistory(data.chatHistory);
+      onUpdate(data.revisedContent, data.chatHistory);
+      setInput('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'The AI request failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -55,6 +67,7 @@ export const ResumeSectionChat: React.FC<ResumeSectionChatProps> = ({
           </div>
         ))}
       </div>
+      {error && <div className="mb-2 text-sm text-red-600">{error}</div>}
       <div className="flex gap-2">
         <input
           className="flex-1 border rounded px-2 py-1"
