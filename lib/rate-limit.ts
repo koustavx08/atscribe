@@ -16,7 +16,7 @@ export async function checkAiRateLimit(userId: string) {
     const entry = await RateLimit.findOneAndUpdate(
       { _id: `${userId}:${windowStart}` },
       { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date(windowStart + WINDOW_MS) } },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     )
     if (entry.count <= LIMIT) return null
   } catch (error) {

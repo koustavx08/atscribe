@@ -1,4 +1,4 @@
-import { streamText } from "ai"
+import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream } from "ai"
 import { checkAiRateLimit } from "@/lib/rate-limit"
 import { google } from "@ai-sdk/google"
 import type { NextRequest } from "next/server"
@@ -36,11 +36,11 @@ export async function POST(request: NextRequest) {
 
     const result = streamText({
       model: google("gemini-3.8-flash"),
-      system: systemPrompt,
-      messages,
+      instructions: systemPrompt,
+      messages: await convertToModelMessages(messages),
     })
 
-    return result.toDataStreamResponse()
+    return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) })
   } catch (error) {
     console.error("Error in chat-resume:", error)
     return new Response("Internal Server Error", { status: 500 })

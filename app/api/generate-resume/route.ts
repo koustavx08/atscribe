@@ -1,4 +1,4 @@
-import { generateObject } from "ai"
+import { generateText, Output } from "ai"
 import { checkAiRateLimit } from "@/lib/rate-limit"
 import { google } from "@ai-sdk/google"
 import { type NextRequest, NextResponse } from "next/server"
@@ -95,9 +95,9 @@ export async function POST(request: NextRequest) {
 
     // Try with primary model first (gemini-3.8-flash)
     try {
-      result = await generateObject({
+      result = await generateText({
         model: google(AI_CONFIG.PRIMARY_MODEL),
-        schema: resumeSchema,
+        output: Output.object({ schema: resumeSchema }),
         prompt,
       })
     } catch (error) {
@@ -108,9 +108,9 @@ export async function POST(request: NextRequest) {
       if (isQuotaError(error)) {
         try {
           console.log(`Quota exceeded for ${AI_CONFIG.PRIMARY_MODEL}, trying ${AI_CONFIG.FALLBACK_MODEL}...`)
-          result = await generateObject({
+          result = await generateText({
             model: google(AI_CONFIG.FALLBACK_MODEL),
-            schema: resumeSchema,
+            output: Output.object({ schema: resumeSchema }),
             prompt,
           })
         } catch (fallbackError) {
@@ -149,12 +149,12 @@ export async function POST(request: NextRequest) {
       userId,
       originalData: resumeData,
       jobDescription,
-      generatedContent: result.object,
+      generatedContent: result.output,
     })
 
     await resumeGeneration.save()
 
-    return NextResponse.json({ success: true, data: result.object })
+    return NextResponse.json({ success: true, data: result.output })
   } catch (error) {
     console.error("Error generating resume:", error)
     

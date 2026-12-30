@@ -1,4 +1,4 @@
-import { generateObject } from 'ai';
+import { generateText, Output } from 'ai';
 import { checkAiRateLimit } from "@/lib/rate-limit"
 import { google } from '@ai-sdk/google';
 import { auth } from '@clerk/nextjs/server';
@@ -47,9 +47,9 @@ export async function POST(req: NextRequest) {
   try {
     const { resume, job }: { resume: ResumeInput; job: JobDescriptionInput } = await req.json();
 
-    const { object } = await generateObject({
+    const { output } = await generateText({
       model: google(AI_CONFIG.PRIMARY_MODEL),
-      schema: resultSchema,
+      output: Output.object({ schema: resultSchema }),
       prompt: `You are an expert resume writer and ATS optimization specialist. Given the resume data and job description below, write a professional summary tailored to the job, and up to 3 bullet points per experience focused on impact, skills and relevance.
 
 Resume Data:
@@ -59,7 +59,7 @@ Job Description:
 ${JSON.stringify(job)}`,
     });
 
-    return NextResponse.json(object);
+    return NextResponse.json(output);
   } catch (error) {
     console.error('ATS agent error:', error);
     return NextResponse.json({ error: 'Failed to generate content' }, { status: 500 });

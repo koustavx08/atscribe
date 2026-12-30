@@ -50,7 +50,7 @@ Please provide only the improved/revised content for the ${sectionType} section:
       model: google(AI_CONFIG.PRIMARY_MODEL),
       prompt,
       temperature: 0.7,
-      maxTokens: 4096,
+      maxOutputTokens: 4096,
     });
 
     // Update chat history

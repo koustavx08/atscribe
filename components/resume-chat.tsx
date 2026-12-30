@@ -1,5 +1,7 @@
 "use client"
-import { useChat } from "ai/react"
+import { useChat } from "@ai-sdk/react"
+import { DefaultChatTransport } from "ai"
+import { useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -12,12 +14,19 @@ interface ResumeChatProps {
 }
 
 export function ResumeChat({ resumeData }: ResumeChatProps) {
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
-    api: "/api/chat-resume",
-    body: {
-      resumeContext: resumeData,
-    },
+  const { messages, sendMessage, status, error } = useChat({
+    transport: new DefaultChatTransport({ api: "/api/chat-resume" }),
   })
+  const [input, setInput] = useState("")
+  const isLoading = status === "submitted" || status === "streaming"
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    if (!input.trim() || isLoading) return
+    // Passed per message so the assistant always sees the current resume
+    sendMessage({ text: input }, { body: { resumeContext: resumeData } })
+    setInput("")
+  }
 
   return (
     <Card className="h-[600px] flex flex-col">
@@ -72,7 +81,9 @@ export function ResumeChat({ resumeData }: ResumeChatProps) {
                         : "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white"
                     }`}
                   >
-                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                    <p className="text-sm whitespace-pre-wrap">
+                      {message.parts.map((part) => (part.type === "text" ? part.text : "")).join("")}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -102,10 +113,11 @@ export function ResumeChat({ resumeData }: ResumeChatProps) {
         </ScrollArea>
 
         <div className="border-t p-4">
+          {error && <p className="mb-2 text-sm text-red-600">The AI request failed. Please try again.</p>}
           <form onSubmit={handleSubmit} className="flex gap-2">
             <Input
               value={input}
-              onChange={handleInputChange}
+              onChange={(event) => setInput(event.target.value)}
               placeholder="Ask me about improving your resume..."
               disabled={isLoading}
             />

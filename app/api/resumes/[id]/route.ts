@@ -41,7 +41,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     const resume = await Resume.findOneAndUpdate(
       { _id: (await params).id, userId },
       { title, data, updatedAt: new Date() },
-      { new: true },
+      { returnDocument: 'after' },
     )
 
     if (!resume) {
