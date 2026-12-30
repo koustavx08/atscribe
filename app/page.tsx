@@ -40,9 +40,6 @@ export default function HomePage() {
               <Button asChild size="lg" className="text-lg px-8 py-3">
                 <Link href="/dashboard">Get Started Free</Link>
               </Button>
-              <Button variant="outline" size="lg" className="text-lg px-8 py-3 bg-transparent">
-                View Examples
-              </Button>
             </div>
           </div>
         </div>

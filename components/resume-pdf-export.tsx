@@ -35,7 +35,39 @@ const styles = StyleSheet.create({
   skillTag: { backgroundColor: '#f3f4f6', borderRadius: 2, padding: 2, fontSize: 9, marginRight: 4, border: '1px solid #e5e7eb' },
 });
 
-const ResumePDF = ({ data }: { data: ResumeData }) => {
+const overrides = {
+  modern: {},
+  classic: {
+    page: { fontFamily: 'Times-Roman', fontSize: 11.5 },
+    name: { color: '#111' },
+    title: { color: '#111', textTransform: 'uppercase', borderBottom: '1px solid #111' },
+  },
+  minimal: {
+    page: { padding: 48, fontSize: 10.5 },
+    header: { textAlign: 'left' },
+    name: { color: '#111' },
+    title: { color: '#666', textTransform: 'uppercase', fontSize: 11 },
+    skillTag: { backgroundColor: '#fff', border: '0px solid #fff' },
+  },
+  creative: {
+    header: { textAlign: 'left', borderLeft: '6px solid #7c3aed', paddingLeft: 10 },
+    name: { color: '#7c3aed', fontSize: 24 },
+    title: { color: '#7c3aed' },
+    skillTag: { backgroundColor: '#ede9fe', border: '1px solid #ddd6fe' },
+  },
+} as const;
+
+export type TemplateId = keyof typeof overrides;
+
+const templateStyles = (template: TemplateId) => {
+  const changes: Record<string, object> = overrides[template];
+  return Object.fromEntries(
+    Object.entries(styles).map(([key, style]) => [key, { ...style, ...changes[key] }])
+  ) as typeof styles;
+};
+
+const ResumePDF = ({ data, template = 'modern' }: { data: ResumeData; template?: TemplateId }) => {
+  const sheet = templateStyles(template);
   // Safely access all properties with fallbacks to prevent undefined errors
   const safeData = {
     personalInfo: {
@@ -58,10 +90,10 @@ const ResumePDF = ({ data }: { data: ResumeData }) => {
 
   return (
     <Document>
-      <Page size="A4" style={styles.page}>
-        <View style={styles.header}>
-          <Text style={styles.name}>{safeData.personalInfo.fullName}</Text>
-          <Text style={styles.contact}>
+      <Page size="A4" style={sheet.page}>
+        <View style={sheet.header}>
+          <Text style={sheet.name}>{safeData.personalInfo.fullName}</Text>
+          <Text style={sheet.contact}>
             {safeData.personalInfo.email} • {safeData.personalInfo.phone}
             {safeData.personalInfo.location ? ` • ${safeData.personalInfo.location}` : ''}
             {safeData.personalInfo.linkedin ? ` • ${safeData.personalInfo.linkedin}` : ''}
@@ -69,64 +101,64 @@ const ResumePDF = ({ data }: { data: ResumeData }) => {
           </Text>
         </View>
         {safeData.summary && (
-          <View style={styles.section}>
-            <Text style={styles.title}>Professional Summary</Text>
+          <View style={sheet.section}>
+            <Text style={sheet.title}>Professional Summary</Text>
             <Text>{safeData.summary}</Text>
           </View>
         )}
         {safeData.experience.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.title}>Professional Experience</Text>
+          <View style={sheet.section}>
+            <Text style={sheet.title}>Professional Experience</Text>
             {safeData.experience.map((exp, i) => (
               <View key={i} style={{ marginBottom: 8 }}>
-                <View style={styles.itemHeader}>
+                <View style={sheet.itemHeader}>
                   <View>
-                    <Text style={styles.position}>{exp.position || ''}</Text>
-                    <Text style={styles.company}>
+                    <Text style={sheet.position}>{exp.position || ''}</Text>
+                    <Text style={sheet.company}>
                       {exp.company || ''}{exp.location ? ` • ${exp.location}` : ''}
                     </Text>
                   </View>
-                  <Text style={styles.date}>
+                  <Text style={sheet.date}>
                     {exp.startDate || ''} - {exp.current ? 'Present' : (exp.endDate || '')}
                   </Text>
                 </View>
-                <Text style={styles.description}>{exp.description || ''}</Text>
+                <Text style={sheet.description}>{exp.description || ''}</Text>
               </View>
             ))}
           </View>
         )}
         {safeData.education.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.title}>Education</Text>
+          <View style={sheet.section}>
+            <Text style={sheet.title}>Education</Text>
             {safeData.education.map((edu, i) => (
               <View key={i} style={{ marginBottom: 8 }}>
-                <View style={styles.itemHeader}>
+                <View style={sheet.itemHeader}>
                   <View>
-                    <Text style={styles.position}>
+                    <Text style={sheet.position}>
                       {edu.degree || ''}{edu.field ? ` in ${edu.field}` : ''}
                     </Text>
-                    <Text style={styles.company}>{edu.institution || ''}</Text>
+                    <Text style={sheet.company}>{edu.institution || ''}</Text>
                   </View>
-                  <Text style={styles.date}>
+                  <Text style={sheet.date}>
                     {edu.startDate || ''} - {edu.endDate || ''}
                   </Text>
                 </View>
                 {edu.gpa && <Text>GPA: {edu.gpa}</Text>}
-                {edu.description && <Text style={styles.description}>{edu.description}</Text>}
+                {edu.description && <Text style={sheet.description}>{edu.description}</Text>}
               </View>
             ))}
           </View>
         )}
         {safeData.projects.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.title}>Projects</Text>
+          <View style={sheet.section}>
+            <Text style={sheet.title}>Projects</Text>
             {safeData.projects.map((project, i) => (
               <View key={i} style={{ marginBottom: 8 }}>
-                <Text style={styles.position}>{project.name || ''}</Text>
+                <Text style={sheet.position}>{project.name || ''}</Text>
                 {project.technologies && (
-                  <Text style={styles.company}>Technologies: {project.technologies}</Text>
+                  <Text style={sheet.company}>Technologies: {project.technologies}</Text>
                 )}
-                <Text style={styles.description}>{project.description || ''}</Text>
+                <Text style={sheet.description}>{project.description || ''}</Text>
               {(project.url || project.github) && (
                 <Text style={{ color: '#2563eb', fontSize: 9 }}>
                   {project.url ? `Live Demo: ${project.url}` : ''}
@@ -139,21 +171,21 @@ const ResumePDF = ({ data }: { data: ResumeData }) => {
         </View>
         )}
         {(safeData.skills.technical.length > 0 || safeData.skills.soft.length > 0) && (
-          <View style={styles.section}>
-            <Text style={styles.title}>Skills</Text>
+          <View style={sheet.section}>
+            <Text style={sheet.title}>Skills</Text>
             {safeData.skills.technical.length > 0 && (
-              <View style={styles.skills}>
+              <View style={sheet.skills}>
                 <Text style={{ fontWeight: 'bold', marginRight: 4 }}>Technical:</Text>
                 {safeData.skills.technical.map((skill, i) => (
-                  <Text key={i} style={styles.skillTag}>{skill || ''}</Text>
+                  <Text key={i} style={sheet.skillTag}>{skill || ''}</Text>
               ))}
             </View>
           )}
           {safeData.skills.soft.length > 0 && (
-            <View style={styles.skills}>
+            <View style={sheet.skills}>
               <Text style={{ fontWeight: 'bold', marginRight: 4 }}>Soft:</Text>
               {safeData.skills.soft.map((skill, i) => (
-                <Text key={i} style={styles.skillTag}>{skill || ''}</Text>
+                <Text key={i} style={sheet.skillTag}>{skill || ''}</Text>
               ))}
             </View>
           )}
@@ -178,7 +210,7 @@ export async function downloadResumePDF(data: ResumeData) {
 }
 
 export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
-  const [selectedTemplate, setSelectedTemplate] = useState("modern")
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>("modern")
   const [isGenerating, setIsGenerating] = useState(false)
   const [pdfError, setPdfError] = useState<string | null>(null)
 
@@ -215,7 +247,7 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
       if (!isValidResumeData(data)) {
         throw new Error('Invalid resume data structure');
       }
-      return <ResumePDF data={data} />;
+      return <ResumePDF data={data} template={selectedTemplate} />;
     } catch (error) {
       console.error('PDF generation error:', error);
       setPdfError(error instanceof Error ? error.message : 'Unknown PDF error');
@@ -235,7 +267,7 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
       <CardContent className="space-y-6">
         <div className="space-y-2">
           <label className="text-sm font-medium">Select Template</label>
-          <Select value={selectedTemplate} onValueChange={setSelectedTemplate}>
+          <Select value={selectedTemplate} onValueChange={(value) => setSelectedTemplate(value as TemplateId)}>
             <SelectTrigger>
               <SelectValue placeholder="Choose a template" />
             </SelectTrigger>
@@ -321,17 +353,6 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
             Error generating PDF: {pdfError}
           </div>
         )}
-
-        <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-          <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">� PDF Export Instructions</h4>
-          <ul className="text-sm text-blue-800 dark:text-blue-200 space-y-1">
-            <li>• Click "Export as PDF" to open the print dialog</li>
-            <li>• Select "Save as PDF" as your printer destination</li>
-            <li>• Choose "Letter" or "A4" paper size for best results</li>
-            <li>• Ensure "More settings" → "Options" → "Headers and footers" is unchecked</li>
-            <li>• Save the PDF with a professional filename</li>
-          </ul>
-        </div>
       </CardContent>
     </Card>
   )
