@@ -29,7 +29,6 @@ export function JobDescriptionStep({ data, onUpdate }: JobDescriptionStepProps) 
     try {
       const formData = new FormData()
       formData.append("file", file)
-      formData.append("textContent", data)
 
       const response = await fetch("/api/upload-job-description", {
         method: "POST",
@@ -50,10 +49,11 @@ export function JobDescriptionStep({ data, onUpdate }: JobDescriptionStepProps) 
     } catch (error) {
       toast({
         title: "Error",
-        description: "Failed to process job description",
+        description: error instanceof Error && error.message ? error.message : "Failed to process job description",
         variant: "destructive",
       })
     } finally {
+      event.target.value = ""
       setIsUploading(false)
     }
   }
