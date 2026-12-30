@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkAiRateLimit } from "@/lib/rate-limit"
 import { auth } from '@clerk/nextjs/server';
-import { ChatGoogleGenerativeAI } from '@langchain/google-genai';
+import { generateText } from 'ai';
+import { google } from '@ai-sdk/google';
+import { AI_CONFIG } from '@/lib/config/ai';
 
 // Types for request/response
 interface RefineSectionRequest {
@@ -44,24 +46,22 @@ Please provide only the improved/revised content for the ${sectionType} section:
       throw new Error('Google Generative AI API key not configured');
     }
 
-    const model = new ChatGoogleGenerativeAI({
-      model: 'gemini-3.8-flash',
+    const { text } = await generateText({
+      model: google(AI_CONFIG.PRIMARY_MODEL),
+      prompt,
       temperature: 0.7,
-      maxOutputTokens: 4096,
+      maxTokens: 4096,
     });
-
-    // Get response from the model
-    const result = await model.invoke(prompt);
 
     // Update chat history
     const updatedHistory = [
       ...chatHistory,
       { role: 'user' as const, content: userMessage },
-      { role: 'ai' as const, content: result.content as string },
+      { role: 'ai' as const, content: text },
     ];
 
     return NextResponse.json({
-      revisedContent: result.content,
+      revisedContent: text,
       chatHistory: updatedHistory,
     });
   } catch (error) {
