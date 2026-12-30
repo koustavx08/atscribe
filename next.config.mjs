@@ -2,7 +2,7 @@
 const nextConfig = {
   // Remove standalone output for development to avoid Windows symlink issues
   // output: 'standalone', // Uncomment for production Docker builds
-  serverExternalPackages: ['mongoose', 'pdf-parse', 'puppeteer'],
+  serverExternalPackages: ['mongoose'],
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -15,7 +15,7 @@ const nextConfig = {
   // Webpack configuration for better Windows compatibility
   webpack: (config, { isServer }) => {
     if (isServer) {
-      config.externals.push('mongoose', 'pdf-parse', 'puppeteer');
+      config.externals.push('mongoose');
     }
     // Exclude problematic packages from client-side bundling
     if (!isServer) {

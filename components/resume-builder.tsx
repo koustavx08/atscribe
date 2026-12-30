@@ -31,6 +31,14 @@ const steps = [
 	{ id: "review", title: "Review & Generate", description: "AI optimization and final review" },
 ]
 
+interface ImportedProfile {
+	fullName: string
+	summary: string
+	skills: string[]
+	experience: Omit<ResumeData["experience"][number], "id">[]
+	education: Omit<ResumeData["education"][number], "id" | "gpa" | "description">[]
+}
+
 interface ResumeBuilderProps {
 	resumeId?: string
 	initialTitle?: string
@@ -140,125 +148,22 @@ export function ResumeBuilder({ resumeId, initialTitle = "", initialData }: Resu
 
 	const progress = ((currentStep + 1) / steps.length) * 100
 
-	const handleLinkedInImport = (data: any) => {
-		// Map imported LinkedIn data to resume form structure
-		try {
-			if (data && data.extracted) {
-				const { extracted, aiEnhanced } = data;
-				
-				// Update personal info with safe string handling
-				if (extracted.name && typeof extracted.name === 'string') {
-					setResumeData(prev => ({
-						...prev,
-						personalInfo: {
-							...prev.personalInfo,
-							fullName: extracted.name.trim()
-						}
-					}));
-				}
-				
-				// Update job description with AI summary if available
-				if (aiEnhanced?.summary && typeof aiEnhanced.summary === 'string') {
-					setResumeData(prev => ({
-						...prev,
-						jobDescription: aiEnhanced.summary.trim()
-					}));
-				}
-				
-				// Update skills with safe array handling
-				if (Array.isArray(extracted.skills) && extracted.skills.length > 0) {
-					const validSkills: string[] = (extracted.skills as string[])
-						.filter((skill: string) => skill && typeof skill === 'string' && skill.trim().length > 0)
-						.map((skill: string) => skill.trim());
-					
-					if (validSkills.length > 0) {
-						setResumeData(prev => ({
-							...prev,
-							skills: {
-								technical: validSkills,
-								soft: prev.skills.soft
-							}
-						}));
-					}
-				}
-				
-				// Update experience with safe handling
-				if (Array.isArray(extracted.experience) && extracted.experience.length > 0) {
-					interface ImportedExperience {
-						id: string
-						company: string
-						position: string
-						location: string
-						startDate: string
-						endDate: string
-						current: boolean
-						description: string
-					}
-
-					const validExperience: ImportedExperience[] = (extracted.experience as string[])
-						.filter((exp: string) => exp && typeof exp === 'string' && exp.trim().length > 0)
-						.map((exp: string, index: number): ImportedExperience => ({
-							id: `imported-exp-${index}`,
-							company: '',
-							position: exp.trim().split('\n')[0] || 'Position',
-							location: '',
-							startDate: '',
-							endDate: '',
-							current: false,
-							description: exp.trim()
-						}));
-					
-					if (validExperience.length > 0) {
-						setResumeData(prev => ({
-							...prev,
-							experience: [...prev.experience, ...validExperience]
-						}));
-					}
-				}
-				
-				// Update education with safe handling
-				if (Array.isArray(extracted.education) && extracted.education.length > 0) {
-					interface ImportedEducation {
-						id: string
-						institution: string
-						degree: string
-						field: string
-						startDate: string
-						endDate: string
-						gpa: string
-						description: string
-					}
-
-					const validEducation: ImportedEducation[] = (extracted.education as string[])
-						.filter((edu: string) => edu && typeof edu === 'string' && edu.trim().length > 0)
-						.map((edu: string, index: number): ImportedEducation => ({
-							id: `imported-edu-${index}`,
-							institution: edu.trim().split('\n')[0] || 'Institution',
-							degree: edu.trim().split('\n')[1] || 'Degree',
-							field: '',
-							startDate: '',
-							endDate: '',
-							gpa: '',
-							description: edu.trim()
-						}));
-					
-					if (validEducation.length > 0) {
-						setResumeData(prev => ({
-							...prev,
-							education: [...prev.education, ...validEducation]
-						}));
-					}
-				}
-				
-				console.log('LinkedIn import successful', { extracted, aiEnhanced });
-			} else {
-				console.warn('No extracted data found in LinkedIn import response');
-			}
-		} catch (error) {
-			console.error('Error processing LinkedIn import data:', error);
-			// Show user-friendly error message
-			// You could add a toast notification here
-		}
+	const handleLinkedInImport = ({ profile }: { profile: ImportedProfile }) => {
+		const stamp = Date.now()
+		setResumeData((prev) => ({
+			...prev,
+			personalInfo: { ...prev.personalInfo, fullName: prev.personalInfo.fullName || profile.fullName },
+			summary: prev.summary || profile.summary,
+			skills: { ...prev.skills, technical: [...new Set([...prev.skills.technical, ...profile.skills])] },
+			experience: [
+				...prev.experience,
+				...profile.experience.map((entry, i) => ({ ...entry, id: `imported-exp-${stamp}-${i}` })),
+			],
+			education: [
+				...prev.education,
+				...profile.education.map((entry, i) => ({ ...entry, gpa: "", description: "", id: `imported-edu-${stamp}-${i}` })),
+			],
+		}))
 	}
 
 	return (
