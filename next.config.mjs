@@ -3,12 +3,6 @@ const nextConfig = {
   // Remove standalone output for development to avoid Windows symlink issues
   // output: 'standalone', // Uncomment for production Docker builds
   serverExternalPackages: ['mongoose'],
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     unoptimized: true,
   },

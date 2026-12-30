@@ -43,10 +43,10 @@ export function ResumeChat({ resumeData }: ResumeChatProps) {
                 <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
                   <p>Try asking:</p>
                   <ul className="space-y-1">
-                    <li>• "How can I improve my work experience descriptions?"</li>
-                    <li>• "What keywords should I add for this role?"</li>
-                    <li>• "How can I quantify my achievements better?"</li>
-                    <li>• "What skills am I missing for this position?"</li>
+                    <li>• &ldquo;How can I improve my work experience descriptions?&rdquo;</li>
+                    <li>• &ldquo;What keywords should I add for this role?&rdquo;</li>
+                    <li>• &ldquo;How can I quantify my achievements better?&rdquo;</li>
+                    <li>• &ldquo;What skills am I missing for this position?&rdquo;</li>
                   </ul>
                 </div>
               </div>

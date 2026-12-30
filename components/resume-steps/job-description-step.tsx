@@ -63,7 +63,7 @@ export function JobDescriptionStep({ data, onUpdate }: JobDescriptionStepProps) 
       <div className="text-center">
         <h3 className="text-lg font-semibold mb-2">Upload Job Description</h3>
         <p className="text-gray-600 dark:text-gray-400">
-          Upload the job description you're targeting to get AI-optimized resume suggestions
+          Upload the job description you&apos;re targeting to get AI-optimized resume suggestions
         </p>
       </div>
 
