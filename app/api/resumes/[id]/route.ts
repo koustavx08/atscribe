@@ -3,7 +3,7 @@ import { type NextRequest, NextResponse } from "next/server"
 import connectDB from "@/lib/mongoose"
 import Resume from "@/lib/models/Resume"
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { userId } = await auth()
 
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
 
     await connectDB()
 
-    const resume = await Resume.findOne({ _id: params.id, userId })
+    const resume = await Resume.findOne({ _id: (await params).id, userId })
 
     if (!resume) {
       return NextResponse.json({ error: "Resume not found" }, { status: 404 })
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
   }
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { userId } = await auth()
 
@@ -39,7 +39,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     await connectDB()
 
     const resume = await Resume.findOneAndUpdate(
-      { _id: params.id, userId },
+      { _id: (await params).id, userId },
       { title, data, updatedAt: new Date() },
       { new: true },
     )
@@ -55,7 +55,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
   }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { userId } = await auth()
 
@@ -65,7 +65,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
 
     await connectDB()
 
-    const resume = await Resume.findOneAndDelete({ _id: params.id, userId })
+    const resume = await Resume.findOneAndDelete({ _id: (await params).id, userId })
 
     if (!resume) {
       return NextResponse.json({ error: "Resume not found" }, { status: 404 })

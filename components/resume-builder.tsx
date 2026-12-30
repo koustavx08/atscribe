@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { AuthButton } from "@/components/auth-button"
-import { FileText, ArrowLeft, ArrowRight } from "lucide-react"
+import { FileText, ArrowLeft, ArrowRight, Loader2, Save } from "lucide-react"
 import Link from "next/link"
 import { PersonalInfoStep } from "@/components/resume-steps/personal-info-step"
 import { EducationStep } from "@/components/resume-steps/education-step"
@@ -17,6 +17,9 @@ import { JobDescriptionStep } from "@/components/resume-steps/job-description-st
 import { ReviewStep } from "@/components/resume-steps/review-step"
 import type { ResumeData } from "@/types/resume"
 import LinkedInImport from "@/components/linkedin-import"
+import { Input } from "@/components/ui/input"
+import { useToast } from "@/hooks/use-toast"
+import { emptyResumeData } from "@/lib/resume"
 
 const steps = [
 	{ id: "personal", title: "Personal Info", description: "Basic information and contact details" },
@@ -28,27 +31,54 @@ const steps = [
 	{ id: "review", title: "Review & Generate", description: "AI optimization and final review" },
 ]
 
-export function ResumeBuilder() {
+interface ResumeBuilderProps {
+	resumeId?: string
+	initialTitle?: string
+	initialData?: ResumeData
+}
+
+export function ResumeBuilder({ resumeId, initialTitle = "", initialData }: ResumeBuilderProps) {
 	const [currentStep, setCurrentStep] = useState(0)
-	const [resumeData, setResumeData] = useState<ResumeData>({
-		personalInfo: {
-			fullName: "",
-			email: "",
-			phone: "",
-			location: "",
-			linkedin: "",
-			website: "",
-		},
-		education: [],
-		experience: [],
-		projects: [],
-		skills: {
-			technical: [],
-			soft: [],
-		},
-		summary: "",
-		jobDescription: "",
-	})
+	const [resumeData, setResumeData] = useState<ResumeData>(() => initialData ?? emptyResumeData())
+	const [savedId, setSavedId] = useState(resumeId)
+	const [title, setTitle] = useState(initialTitle)
+	const [isSaving, setIsSaving] = useState(false)
+	const { toast } = useToast()
+
+	const saveResume = async () => {
+		setIsSaving(true)
+		const name = resumeData.personalInfo.fullName.trim()
+		const finalTitle = title.trim() || (name ? `${name}'s Resume` : "Untitled Resume")
+
+		try {
+			const response = await fetch(savedId ? `/api/resumes/${savedId}` : "/api/resumes", {
+				method: savedId ? "PUT" : "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ title: finalTitle, data: resumeData }),
+			})
+
+			if (!response.ok) {
+				throw new Error(response.status === 401 ? "Sign in to save your resume." : "Please try again.")
+			}
+
+			const result = await response.json()
+			setTitle(finalTitle)
+			if (!savedId) {
+				setSavedId(result.resume._id)
+				// Update the address without remounting, so the current step is kept
+				window.history.replaceState(null, "", `/resume/edit/${result.resume._id}`)
+			}
+			toast({ title: "Resume saved" })
+		} catch (error) {
+			toast({
+				title: "Could not save",
+				description: error instanceof Error ? error.message : "Please try again.",
+				variant: "destructive",
+			})
+		} finally {
+			setIsSaving(false)
+		}
+	}
 
 	const updateResumeData = (section: keyof ResumeData, data: any) => {
 		setResumeData((prev) => {
@@ -263,6 +293,19 @@ export function ResumeBuilder() {
 			{/* Main Content */}
 			<main className="container mx-auto px-4 py-8">
 				<div className="max-w-4xl mx-auto">
+					<div className="flex items-center gap-2 mb-4">
+						<Input
+							aria-label="Resume title"
+							value={title}
+							onChange={(e) => setTitle(e.target.value)}
+							placeholder="Resume title"
+						/>
+						<Button onClick={saveResume} disabled={isSaving}>
+							{isSaving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
+							Save
+						</Button>
+					</div>
+
 					<Card>
 						<CardHeader>
 							<CardTitle>{steps[currentStep].title}</CardTitle>

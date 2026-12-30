@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Download, FileText, Loader2 } from "lucide-react"
-import { PDFDownloadLink, Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import { PDFDownloadLink, Document, Page, Text, View, StyleSheet, pdf } from '@react-pdf/renderer';
 import type { ResumeData } from "@/types/resume"
 
 interface ResumePDFExportProps {
@@ -164,6 +164,19 @@ const ResumePDF = ({ data }: { data: ResumeData }) => {
   );
 };
 
+const pdfFileName = (data: ResumeData) =>
+  `${(data.personalInfo?.fullName || 'Resume').replace(/\s+/g, '_')}_Resume.pdf`;
+
+export async function downloadResumePDF(data: ResumeData) {
+  const blob = await pdf(<ResumePDF data={data} />).toBlob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = pdfFileName(data);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
   const [selectedTemplate, setSelectedTemplate] = useState("modern")
   const [isGenerating, setIsGenerating] = useState(false)
@@ -273,7 +286,7 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
               ) : (
                 <PDFDownloadLink
                   document={<SafeResumePDF data={resumeData} />}
-                  fileName={`${(resumeData.personalInfo?.fullName || 'Resume').replace(/\s+/g, '_')}_Resume.pdf`}
+                  fileName={pdfFileName(resumeData)}
                   className="w-full"
                 >
                   {({ loading, error }) => {

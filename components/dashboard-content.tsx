@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { AuthButton } from "@/components/auth-button"
-import { Plus, FileText, Edit, Download, Trash2, LogIn } from "lucide-react"
+import { Plus, FileText, Edit, Download, Trash2, LogIn, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { useToast } from "@/hooks/use-toast"
+import { toResumeData } from "@/lib/resume"
 
 interface Resume {
   _id: string
@@ -20,6 +22,8 @@ export function DashboardContent() {
   const { user, isLoaded } = useUser()
   const [resumes, setResumes] = useState<Resume[]>([])
   const [loadingResumes, setLoadingResumes] = useState(true)
+  const [downloadingId, setDownloadingId] = useState<string | null>(null)
+  const { toast } = useToast()
 
   useEffect(() => {
     if (user) {
@@ -51,6 +55,23 @@ export function DashboardContent() {
       }
     } catch (error) {
       console.error("Error deleting resume:", error)
+    }
+  }
+
+  const downloadResume = async (resumeId: string) => {
+    setDownloadingId(resumeId)
+    try {
+      const response = await fetch(`/api/resumes/${resumeId}`)
+      if (!response.ok) throw new Error(`Request failed with status ${response.status}`)
+      const { resume } = await response.json()
+      // Loaded on demand to keep the PDF library out of the dashboard bundle
+      const { downloadResumePDF } = await import("@/components/resume-pdf-export")
+      await downloadResumePDF(toResumeData(resume.data))
+    } catch (error) {
+      console.error("Error downloading resume:", error)
+      toast({ title: "Could not download the PDF", description: "Please try again.", variant: "destructive" })
+    } finally {
+      setDownloadingId(null)
     }
   }
 
@@ -160,8 +181,17 @@ export function DashboardContent() {
                         Edit
                       </Link>
                     </Button>
-                    <Button variant="outline" size="sm">
-                      <Download className="h-4 w-4 mr-1" />
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => downloadResume(resume._id)}
+                      disabled={downloadingId === resume._id}
+                    >
+                      {downloadingId === resume._id ? (
+                        <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+                      ) : (
+                        <Download className="h-4 w-4 mr-1" />
+                      )}
                       PDF
                     </Button>
                     <Button variant="outline" size="sm" onClick={() => deleteResume(resume._id)}>
