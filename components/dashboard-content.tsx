@@ -22,7 +22,6 @@ async function fetchSealedResumes() {
 }
 
 export function DashboardContent() {
-  const [client] = useState(() => createRealtimeClient({ url: process.env.NEXT_PUBLIC_NEON_REALTIME_URL! }))
   const [sealed, setSealed] = useState<SealedLiveQuery<ResumeRow>>()
   const [error, setError] = useState(false)
   const { data: session, isPending } = authClient.useSession()
@@ -46,15 +45,22 @@ export function DashboardContent() {
     return <div className="flex items-center justify-center min-h-screen">Could not load your resumes. Reload to try again.</div>
   }
 
-  return (
-    <RealtimeProvider client={client}>
-      {sealed ? <LiveResumes sealed={sealed} /> : <ResumeList resumes={undefined} />}
-    </RealtimeProvider>
-  )
+  return sealed ? <LiveResumes sealed={sealed} /> : <ResumeList resumes={undefined} />
 }
 
 // Rows arrive over Realtime, so saves and deletes in other tabs show up here
 function LiveResumes({ sealed }: { sealed: SealedLiveQuery<ResumeRow> }) {
+  // Only rendered in the browser, so `next build` never needs the Realtime URL
+  const [client] = useState(() => createRealtimeClient({ url: process.env.NEXT_PUBLIC_NEON_REALTIME_URL! }))
+
+  return (
+    <RealtimeProvider client={client}>
+      <SubscribedResumes sealed={sealed} />
+    </RealtimeProvider>
+  )
+}
+
+function SubscribedResumes({ sealed }: { sealed: SealedLiveQuery<ResumeRow> }) {
   const { data, status } = useLiveQuery(sealed, { refreshQuery: fetchSealedResumes })
   if (status === "error") {
     return <div className="flex items-center justify-center min-h-screen">Live updates stopped. Reload to try again.</div>
