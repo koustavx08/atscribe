@@ -3,6 +3,7 @@ import { auth } from "@clerk/nextjs/server"
 import { generateText } from "ai"
 import { google } from "@ai-sdk/google"
 import { AI_CONFIG } from "@/lib/config/ai"
+import { checkAiRateLimit } from "@/lib/rate-limit"
 import connectDB from "@/lib/mongoose"
 import JobDescription from "@/lib/models/JobDescription"
 
@@ -28,6 +29,9 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: "The file must be 4MB or smaller." }, { status: 400 })
       }
       if (file.type === "application/pdf") {
+        const limited = await checkAiRateLimit(userId)
+        if (limited) return limited
+
         const { text } = await generateText({
           model: google(AI_CONFIG.PRIMARY_MODEL),
           messages: [
