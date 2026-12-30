@@ -10,7 +10,8 @@
     "clean:all": "rmdir /s /q .next 2>nul && rmdir /s /q node_modules 2>nul || echo Clean completed",
     "lint": "eslint app components hooks lib types middleware.ts --ext .ts,.tsx",
     "lint:fix": "eslint app components hooks lib types middleware.ts --ext .ts,.tsx --fix",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test"
   },
   "dependencies": {
     "@ai-sdk/google": "^1.2.22",
