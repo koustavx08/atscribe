@@ -17,15 +17,15 @@ importers:
 
   .:
     dependencies:
+      '@ai-sdk/openai-compatible':
+        specifier: ^3.0.112
+        version: 3.0.112(zod@4.6.7)
       '@ai-sdk/react':
         specifier: ^4.0.218
         version: 4.0.218(react@19.1.10)(zod@4.6.7)
       '@aws-sdk/client-s3':
         specifier: ^3.1198.0
         version: 3.1198.0
-      '@neon/ai-sdk-provider':
-        specifier: ^1.11.0
-        version: 1.11.0(ai@7.1.22(zod@4.6.7))(zod@4.6.7)
       '@neon/auth':
         specifier: ^0.10.0
         version: 0.10.0(@opentelemetry/api@1.9.0)(@types/react@19.3.4)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@neondatabase/serverless@1.2.2)(@opentelemetry/api@1.9.0)(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1))(kysely@0.29.10)(mongodb@7.9.1(@aws-sdk/credential-providers@3.840.0))(nanostores@1.5.5)(next@16.5.3(@babel/core@7.29.21(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.1.10(react@19.1.10))(react@19.1.10))(pg@8.23.1)(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
@@ -249,12 +249,6 @@ importers:
 
 packages:
 
-  '@ai-sdk/anthropic@3.0.150':
-    resolution: {integrity: sha512-8egqbyT+cquYzZ7B1eukhIFSVVQBp3jqrKRPOKfUmm3HZ35Rtm1Abbxss24vZfLqxaLi5RiRFIvLwcM8poCFbQ==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      zod: ^3.25.76 || ^4.1.8
-
   '@ai-sdk/gateway@4.0.182':
     resolution: {integrity: sha512-FXwlxw9eJyzua26fL/JGw71z/bunMIPO4gjtypjykPUHgyldMkCSNMTl+7lZs5ZWgt+fzQxKcVwtpVgEFi5yjw==}
     engines: {node: '>=22'}
@@ -267,21 +261,9 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/openai-compatible@2.0.96':
-    resolution: {integrity: sha512-6ofI4OK7nJYvrnm+MlQrlwVqcQvE4xQbNXiuMfsXlM/rtFY76UuSsnnQ0CqhHpUifuUgEYBDbTEZUVz4GUiPeQ==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      zod: ^3.25.76 || ^4.1.8
-
-  '@ai-sdk/openai@3.0.151':
-    resolution: {integrity: sha512-2pwqKEUkPGFBiz3jrHX/9fL3bEPEC1iO8Eh3V1NKlyHfFqO/wlqjX76Pcao/63McfEc1PeNx/VwHqdD65cndnA==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      zod: ^3.25.76 || ^4.1.8
-
-  '@ai-sdk/provider-utils@4.0.69':
-    resolution: {integrity: sha512-j4coUNodGSDug1pGqmBOdRJKSoJ+QwbVs+gsfufLUx6YPuO87b3Q5ryUfsk1G5xL7IvGLFH+SNih26Oh8Ucv2Q==}
-    engines: {node: '>=18.17'}
+  '@ai-sdk/openai-compatible@3.0.112':
+    resolution: {integrity: sha512-w64DK7qDJYzKd0blOmN3kYW1V0nN39yULNsyC2Cn7FAx4lMlIAZoP27QaME441hQbEP3m6RGPsrWJ4OepGWU1Q==}
+    engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
@@ -290,10 +272,6 @@ packages:
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
-
-  '@ai-sdk/provider@3.0.19':
-    resolution: {integrity: sha512-5lWq7zSfRaU5ylDESn3sDQjgGl2AI1vjZKO/6JY3aFW70ct4zcP1kN+ZUYOuTXr28fVsYbyu2YFhddLdIgQFZQ==}
-    engines: {node: '>=18'}
 
   '@ai-sdk/provider@4.0.43':
     resolution: {integrity: sha512-DjOYOdZ3dzi5aexmgNpea2TXVOCFqgnfpMmOovSzo8QOXwVLHI4PiG6Xm6YPL283bcPzJ/lfv1QTtdD0HnzTmg==}
@@ -1472,13 +1450,6 @@ packages:
   '@napi-rs/keyring@1.3.0':
     resolution: {integrity: sha512-WrOw/bcXm0f9qHkumlT1QlArXSTWqaY9sunsDpOk+yCCorCKMxvWT/a3xko4EYHVdeZoh00yI2TydXn6eyICDA==}
     engines: {node: '>= 10'}
-
-  '@neon/ai-sdk-provider@1.11.0':
-    resolution: {integrity: sha512-63tnHBQkf06NlZAqripCm4j69C7vgyUpi/qxaryM2MWZAMkIU0jFSUa5ftu2Pvdo1ZqlS32TbPKYIaRrJBYYOw==}
-    engines: {node: '>=20.19.0'}
-    peerDependencies:
-      ai: ^6.0.0 || ^7.0.0-0
-      zod: ^3.25.76 || ^4.1.8
 
   '@neon/auth@0.10.0':
     resolution: {integrity: sha512-izjIsbTE1aCBUslYsGYKQmG6swdwc8769JniYgeXUtK0xLnVpJWODku/rcQywHOQoQhb+jYgsDWhRX1aubageQ==}
@@ -4977,10 +4948,6 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
-  undici@6.29.2:
-    resolution: {integrity: sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==}
-    engines: {node: '>=18.17'}
-
   unicode-properties@2.0.2:
     resolution: {integrity: sha512-7MWOxBC6aT/+xeMKjdnp3GEuAMLmu0uRGD3jAN3PrGnjKynnellVkvQ6OYdeSIBwSdo67+zvgs1//7Qenb9iSA==}
 
@@ -5147,12 +5114,6 @@ packages:
 
 snapshots:
 
-  '@ai-sdk/anthropic@3.0.150(zod@4.6.7)':
-    dependencies:
-      '@ai-sdk/provider': 3.0.19
-      '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
-      zod: 4.6.7
-
   '@ai-sdk/gateway@4.0.182(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 4.0.43
@@ -5168,24 +5129,10 @@ snapshots:
       pkce-challenge: 5.0.2
       zod: 4.6.7
 
-  '@ai-sdk/openai-compatible@2.0.96(zod@4.6.7)':
+  '@ai-sdk/openai-compatible@3.0.112(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 3.0.19
-      '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
-      zod: 4.6.7
-
-  '@ai-sdk/openai@3.0.151(zod@4.6.7)':
-    dependencies:
-      '@ai-sdk/provider': 3.0.19
-      '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
-      zod: 4.6.7
-
-  '@ai-sdk/provider-utils@4.0.69(zod@4.6.7)':
-    dependencies:
-      '@ai-sdk/provider': 3.0.19
-      '@standard-schema/spec': 1.1.0
-      eventsource-parser: 3.1.2
-      undici: 6.29.2
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider-utils': 5.0.99(zod@4.6.7)
       zod: 4.6.7
 
   '@ai-sdk/provider-utils@5.0.99(zod@4.6.7)':
@@ -5195,10 +5142,6 @@ snapshots:
       '@workflow/serde': 4.1.0
       eventsource-parser: 3.1.2
       zod: 4.6.7
-
-  '@ai-sdk/provider@3.0.19':
-    dependencies:
-      json-schema: 0.4.0
 
   '@ai-sdk/provider@4.0.43':
     dependencies:
@@ -6498,16 +6441,6 @@ snapshots:
       '@napi-rs/keyring-win32-ia32-msvc': 1.3.0
       '@napi-rs/keyring-win32-x64-msvc': 1.3.0
     optional: true
-
-  '@neon/ai-sdk-provider@1.11.0(ai@7.1.22(zod@4.6.7))(zod@4.6.7)':
-    dependencies:
-      '@ai-sdk/anthropic': 3.0.150(zod@4.6.7)
-      '@ai-sdk/openai': 3.0.151(zod@4.6.7)
-      '@ai-sdk/openai-compatible': 2.0.96(zod@4.6.7)
-      '@ai-sdk/provider': 3.0.19
-      '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
-      ai: 7.1.22(zod@4.6.7)
-      zod: 4.6.7
 
   '@neon/auth@0.10.0(@opentelemetry/api@1.9.0)(@types/react@19.3.4)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@neondatabase/serverless@1.2.2)(@opentelemetry/api@1.9.0)(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1))(kysely@0.29.10)(mongodb@7.9.1(@aws-sdk/credential-providers@3.840.0))(nanostores@1.5.5)(next@16.5.3(@babel/core@7.29.21(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.1.10(react@19.1.10))(react@19.1.10))(pg@8.23.1)(react-dom@19.1.10(react@19.1.10))(react@19.1.10)':
     dependencies:
@@ -10299,8 +10232,6 @@ snapshots:
       which-boxed-primitive: 1.1.1
 
   undici-types@6.21.0: {}
-
-  undici@6.29.2: {}
 
   unicode-properties@2.0.2:
     dependencies:

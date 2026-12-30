@@ -1,5 +1,11 @@
-import { neon } from "@neon/ai-sdk-provider"
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
 import { AI_CONFIG } from "@/lib/config/ai"
 
-// Reads NEON_AI_GATEWAY_BASE_URL and NEON_AI_GATEWAY_TOKEN
-export const model = (id: string = AI_CONFIG.PRIMARY_MODEL) => neon(id)
+const openrouter = createOpenAICompatible({
+  name: "openrouter",
+  baseURL: "https://openrouter.ai/api/v1",
+  apiKey: process.env.OPENROUTER_API_KEY,
+  supportsStructuredOutputs: true,
+})
+
+export const model = (id: string = AI_CONFIG.PRIMARY_MODEL) => openrouter(id)

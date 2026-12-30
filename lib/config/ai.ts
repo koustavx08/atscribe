@@ -1,11 +1,11 @@
 // AI Configuration
 export const AI_CONFIG = {
-  // Neon AI Gateway model IDs
+  // OpenRouter model IDs; the ":free" ones need no payment method
   // Primary model (higher quality, higher cost)
-  PRIMARY_MODEL: "llama-4-maverick",
+  PRIMARY_MODEL: "z-ai/glm-5.3:free",
   
   // Fallback model (faster, lower cost)
-  FALLBACK_MODEL: "gpt-oss-20b",
+  FALLBACK_MODEL: "nvidia/nemotron-3.5-super-vl:free",
   
   // Retry settings
   MAX_RETRIES: 3,

@@ -13,17 +13,17 @@ AI-assisted resume builder for ATS-friendly resumes, built with Next.js.
 
 - Multi-step resume builder; save, edit and delete resumes, with a dashboard that updates live
 - PDF export with four templates (built-in fonts, Western European text)
-- AI content generation, resume chat and section refinement through the Neon AI Gateway
+- AI content generation, resume chat and section refinement through OpenRouter
 - Import from a LinkedIn profile PDF
 - Job description upload (text or PDF)
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, shadcn/ui, Neon (Postgres with Drizzle, Auth, AI Gateway, Object Storage, Functions, Realtime), the Vercel AI SDK and `@react-pdf/renderer`.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, shadcn/ui, OpenRouter, Neon (Postgres with Drizzle, Auth, Object Storage, Functions, Realtime), the Vercel AI SDK and `@react-pdf/renderer`.
 
 ## Getting started
 
-You need Node.js 22 or later, pnpm and a Neon project. The AI Gateway needs a payment method and AI credits on the Neon account.
+You need Node.js 22 or later, pnpm, a Neon project and an OpenRouter API key.
 
 ```bash
 git clone https://github.com/koustavx08/atscribe.git
@@ -34,7 +34,7 @@ neon link            # pick your project
 neon deploy          # provisions neon.ts and writes .env.local
 ```
 
-Add `NEON_AUTH_COOKIE_SECRET` (32+ random characters) to `.env.local`, then create the tables and start:
+Add `NEON_AUTH_COOKIE_SECRET` (32+ random characters) and `OPENROUTER_API_KEY` to `.env.local`, then create the tables and start:
 
 ```bash
 pnpm db:migrate
