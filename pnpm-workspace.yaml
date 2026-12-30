@@ -5,5 +5,5 @@ overrides:
   fast-xml-parser@4: ^4.5.7
   semver@6: ^6.3.1
   yaml@2: ^2.8.3
-  postcss: ^8.5.18
+  "next>postcss": ^8.5.18
   tar-fs@2: ^2.1.4
