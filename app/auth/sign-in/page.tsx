@@ -34,6 +34,21 @@ export default function SignInPage() {
     window.location.assign("/dashboard")
   }
 
+  const continueWithGoogle = async () => {
+    setPending(true)
+    setError("")
+
+    // Absolute, so the auth service returns to this site and not to itself
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: `${window.location.origin}/dashboard`,
+    })
+    if (error) {
+      setError(error.message || "Could not start Google sign-in. Please try again.")
+      setPending(false)
+    }
+  }
+
   return (
     <div className="flex items-center justify-center min-h-screen px-4">
       <Card className="w-full max-w-md">
@@ -80,7 +95,8 @@ export default function SignInPage() {
           <Button
             variant="outline"
             className="w-full"
-            onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" })}
+            onClick={continueWithGoogle}
+            disabled={pending}
           >
             Continue with Google
           </Button>
