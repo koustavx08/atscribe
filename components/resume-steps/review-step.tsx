@@ -4,6 +4,8 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ResumeChat } from "@/components/resume-chat"
@@ -98,7 +100,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
     if (!aiContent) return
 
     // Apply AI-generated content to resume data
-    const updatedData = { ...resumeData }
+    const updatedData = { ...resumeData, summary: aiContent.summary }
 
     // Update experiences with AI-generated bullet points
     updatedData.experience = updatedData.experience.map((exp) => {
@@ -171,6 +173,17 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
                   {resumeData.personalInfo.linkedin && <p>{resumeData.personalInfo.linkedin}</p>}
                   {resumeData.personalInfo.website && <p>{resumeData.personalInfo.website}</p>}
                 </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="summary">Professional Summary</Label>
+                <Textarea
+                  id="summary"
+                  value={resumeData.summary}
+                  onChange={(e) => onUpdate({ ...resumeData, summary: e.target.value })}
+                  placeholder="A short summary for the top of your resume. Leave empty to omit it."
+                  rows={4}
+                />
               </div>
 
               <Separator />

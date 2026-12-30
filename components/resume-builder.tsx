@@ -46,6 +46,7 @@ export function ResumeBuilder() {
 			technical: [],
 			soft: [],
 		},
+		summary: "",
 		jobDescription: "",
 	})
 
