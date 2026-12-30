@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://atscribe.vercel.app"),
+  metadataBase: new URL("https://atscribe-three.vercel.app"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://atscribe.vercel.app",
+    url: "https://atscribe-three.vercel.app",
     title: "ATScribe - AI-Powered Resume Builder",
     description: "Create ATS-optimized resumes tailored to job descriptions using AI",
     siteName: "ATScribe",

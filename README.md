@@ -7,7 +7,7 @@ AI-assisted resume builder for ATS-friendly resumes, built with Next.js.
 ![Postgres](https://img.shields.io/badge/Postgres-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
-**[Live demo](https://atscribe.vercel.app)**
+**[Live demo](https://atscribe-three.vercel.app)**
 
 ## Features
 
