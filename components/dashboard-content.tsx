@@ -6,8 +6,7 @@ import { authClient } from "@/lib/auth/client"
 import type { ResumeRow } from "@/lib/realtime"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { AuthButton } from "@/components/auth-button"
+import { SiteHeader } from "@/components/site-header"
 import { Plus, FileText, Edit, Download, Trash2, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
@@ -101,26 +100,14 @@ function ResumeList({ resumes }: { resumes: readonly ResumeRow[] | undefined }) 
 
   return (
     <div>
-      {/* Header */}
-      <header className="border-b bg-white dark:bg-gray-900 sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2">
-            <FileText className="h-8 w-8 text-blue-600" />
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">ATScribe</h1>
-          </Link>
-          <div className="flex items-center space-x-4">
-            <ThemeToggle />
-            <AuthButton />
-          </div>
-        </div>
-      </header>
+      <SiteHeader href="/" />
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-8">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">My Resumes</h2>
-            <p className="text-gray-600 dark:text-gray-300 mt-2">Create and manage your AI-optimized resumes</p>
+            <h1 className="misprint text-4xl font-extrabold md:text-5xl">My resumes</h1>
+            <p className="text-muted-foreground mt-2">One resume for each job you apply to.</p>
           </div>
           <Button asChild size="lg">
             <Link href="/resume/create">
@@ -135,25 +122,24 @@ function ResumeList({ resumes }: { resumes: readonly ResumeRow[] | undefined }) 
             {[...Array(6)].map((_, i) => (
               <Card key={i} className="animate-pulse">
                 <CardHeader>
-                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
-                  <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2"></div>
+                  <div className="h-4 bg-muted rounded w-3/4"></div>
+                  <div className="h-3 bg-muted rounded w-1/2"></div>
                 </CardHeader>
                 <CardContent>
-                  <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-full mb-2"></div>
-                  <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
+                  <div className="h-3 bg-muted rounded w-full mb-2"></div>
+                  <div className="h-3 bg-muted rounded w-2/3"></div>
                 </CardContent>
               </Card>
             ))}
           </div>
         ) : resumes.length === 0 ? (
-          <Card className="text-center py-12">
+          <Card className="halftone -rotate-1 border-0 bg-ink py-12 text-center text-white">
             <CardContent>
-              <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No resumes yet</h3>
-              <p className="text-gray-600 dark:text-gray-300 mb-6">
-                Create your first AI-optimized resume to get started
+              <h3 className="text-xl font-semibold text-foreground mb-2">No resumes yet</h3>
+              <p className="text-muted-foreground mb-6">
+                Have a job ad ready. Paste it in and build your resume around it.
               </p>
-              <Button asChild>
+              <Button asChild className="bg-sun text-ink-deep hover:bg-pink">
                 <Link href="/resume/create">
                   <Plus className="h-4 w-4 mr-2" />
                   Create Your First Resume
@@ -164,11 +150,11 @@ function ResumeList({ resumes }: { resumes: readonly ResumeRow[] | undefined }) 
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {resumes.map((resume) => (
-              <Card key={resume.id} className="hover:shadow-lg transition-shadow">
+              <Card key={resume.id} className="hover:shadow-md transition-shadow">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
                     <span className="truncate">{resume.title}</span>
-                    <FileText className="h-5 w-5 text-blue-600" />
+                    <FileText className="h-5 w-5 text-primary" />
                   </CardTitle>
                   <CardDescription>Updated {new Date(resume.updated_at).toLocaleDateString()}</CardDescription>
                 </CardHeader>

@@ -50,7 +50,17 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen px-4">
+    <div className="grid min-h-screen lg:grid-cols-2">
+      <div className="halftone flex flex-col justify-between gap-6 bg-ink px-6 py-8 text-white lg:p-12">
+        <Link href="/" className="font-display text-2xl font-extrabold">
+          <span className="misprint">ATScribe</span>
+        </Link>
+        <p className="font-display text-4xl font-extrabold leading-[0.95] lg:text-6xl">
+          <span className="misprint">Read the ad. Answer it.</span>
+        </p>
+        <p className="hidden max-w-sm text-lg lg:block">Your saved resumes stay with your account, one for each job.</p>
+      </div>
+      <div className="flex items-center justify-center px-4 py-10">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle>{isSignUp ? "Create your account" : "Sign in to ATScribe"}</CardTitle>
@@ -84,7 +94,7 @@ export default function SignInPage() {
               />
             </div>
             {error && (
-              <p role="alert" className="text-sm text-red-600">
+              <p role="alert" className="text-sm text-destructive">
                 {error}
               </p>
             )}
@@ -112,6 +122,7 @@ export default function SignInPage() {
           </Button>
         </CardContent>
       </Card>
+      </div>
     </div>
   )
 }

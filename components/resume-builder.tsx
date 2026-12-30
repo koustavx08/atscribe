@@ -4,8 +4,7 @@ import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { AuthButton } from "@/components/auth-button"
+import { SiteHeader } from "@/components/site-header"
 import { FileText, ArrowLeft, ArrowRight, Loader2, Save } from "lucide-react"
 import Link from "next/link"
 import { PersonalInfoStep } from "@/components/resume-steps/personal-info-step"
@@ -168,26 +167,14 @@ export function ResumeBuilder({ resumeId, initialTitle = "", initialData }: Resu
 
 	return (
 		<div>
-			{/* Header */}
-			<header className="border-b bg-white dark:bg-gray-900 sticky top-0 z-50">
-				<div className="container mx-auto px-4 py-4 flex items-center justify-between">
-					<Link href="/dashboard" className="flex items-center space-x-2">
-						<FileText className="h-8 w-8 text-blue-600" />
-						<h1 className="text-2xl font-bold text-gray-900 dark:text-white">ATScribe</h1>
-					</Link>
-					<div className="flex items-center space-x-4">
-						<ThemeToggle />
-						<AuthButton />
-					</div>
-				</div>
-			</header>
+      <SiteHeader href="/dashboard" />
 
 			{/* Progress Bar */}
-			<div className="bg-white dark:bg-gray-900 border-b">
+			<div className="bg-card border-b">
 				<div className="container mx-auto px-4 py-4">
 					<div className="flex items-center justify-between mb-2">
-						<h2 className="text-lg font-semibold text-gray-900 dark:text-white">{steps[currentStep].title}</h2>
-						<span className="text-sm text-gray-600 dark:text-gray-300">
+						<h2 className="text-lg font-semibold text-foreground">{steps[currentStep].title}</h2>
+						<span className="text-sm text-muted-foreground">
 							Step {currentStep + 1} of {steps.length}
 						</span>
 					</div>
@@ -231,7 +218,7 @@ export function ResumeBuilder({ resumeId, initialTitle = "", initialData }: Resu
 								<div
 									key={index}
 									className={`w-2 h-2 rounded-full ${
-										index <= currentStep ? "bg-blue-600" : "bg-gray-300 dark:bg-gray-600"
+										index <= currentStep ? "bg-primary" : "bg-border/40"
 									}`}
 								/>
 							))}

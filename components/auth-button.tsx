@@ -34,7 +34,7 @@ export function AuthButton() {
 
   return (
     <div className="flex items-center space-x-2">
-      <span className="text-sm text-gray-600 dark:text-gray-300">{session.user.email}</span>
+      <span className="hidden text-sm text-muted-foreground sm:inline">{session.user.email}</span>
       <Button variant="ghost" size="sm" onClick={signOut}>
         <LogOut className="h-4 w-4 mr-2" />
         Sign Out

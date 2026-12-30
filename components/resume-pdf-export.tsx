@@ -259,7 +259,7 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Download className="h-5 w-5 text-green-600" />
+          <Download className="h-5 w-5 text-primary" />
           Export Resume as PDF
         </CardTitle>
         <CardDescription>Choose a template and export your resume as PDF only</CardDescription>
@@ -276,7 +276,7 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
                 <SelectItem key={template.id} value={template.id}>
                   <div>
                     <div className="font-medium">{template.name}</div>
-                    <div className="text-sm text-gray-600">{template.description}</div>
+                    <div className="text-sm text-muted-foreground">{template.description}</div>
                   </div>
                 </SelectItem>
               ))}
@@ -285,18 +285,18 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
-          <Card className="border-2 border-dashed border-gray-300 dark:border-gray-600">
+          <Card className="border-2 border-dashed border-border">
             <CardContent className="p-6 text-center">
-              <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
               <h4 className="font-medium mb-2">Template Preview</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 {templates.find((t) => t.id === selectedTemplate)?.description}
               </p>
             </CardContent>
           </Card>            <div className="space-y-4">
               <div className="space-y-2">
                 <h4 className="font-medium">PDF Export Features</h4>
-                <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                <div className="space-y-2 text-sm text-muted-foreground">
                   <p>✓ ATS-optimized formatting</p>
                   <p>✓ Professional PDF layout</p>
                   <p>✓ Print-ready quality</p>
@@ -306,7 +306,7 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
 
               {pdfError ? (
                 <div className="text-center">
-                  <p className="text-red-600 text-sm mb-2">PDF Generation Error: {pdfError}</p>
+                  <p className="text-destructive text-sm mb-2">PDF Generation Error: {pdfError}</p>
                   <Button 
                     variant="outline" 
                     onClick={() => setPdfError(null)}
@@ -349,7 +349,7 @@ export function ResumePDFExport({ resumeData }: ResumePDFExportProps) {
         </div>
 
         {pdfError && (
-          <div className="text-red-600 text-sm">
+          <div className="text-destructive text-sm">
             Error generating PDF: {pdfError}
           </div>
         )}

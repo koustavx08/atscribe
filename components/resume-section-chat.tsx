@@ -59,19 +59,19 @@ export const ResumeSectionChat: React.FC<ResumeSectionChatProps> = ({
   };
 
   return (
-    <div className="border rounded p-4 bg-white shadow">
+    <div className="border rounded p-4 bg-card shadow">
       <div className="mb-2 font-semibold">Refine this section</div>
-      <div className="h-40 overflow-y-auto bg-gray-50 p-2 mb-2 rounded">
-        {chatHistory.length === 0 && <div className="text-gray-400">Start a conversation to refine this section.</div>}
+      <div className="h-40 overflow-y-auto bg-muted p-2 mb-2 rounded">
+        {chatHistory.length === 0 && <div className="text-muted-foreground">Start a conversation to refine this section.</div>}
         {chatHistory.map((msg, i) => (
           <div key={i} className={msg.role === 'user' ? 'text-right' : 'text-left'}>
-            <span className={msg.role === 'user' ? 'bg-blue-100' : 'bg-green-100'} style={{ borderRadius: 8, padding: 4, display: 'inline-block', margin: 2 }}>
+            <span className={msg.role === 'user' ? 'bg-muted' : 'bg-accent/30'} style={{ borderRadius: 8, padding: 4, display: 'inline-block', margin: 2 }}>
               <b>{msg.role === 'user' ? 'You' : 'AI'}:</b> {msg.content}
             </span>
           </div>
         ))}
       </div>
-      {error && <div className="mb-2 text-sm text-red-600">{error}</div>}
+      {error && <div className="mb-2 text-sm text-destructive">{error}</div>}
       <div className="flex gap-2">
         <input
           className="flex-1 border rounded px-2 py-1"
@@ -82,7 +82,7 @@ export const ResumeSectionChat: React.FC<ResumeSectionChatProps> = ({
           onKeyDown={e => { if (e.key === 'Enter') sendMessage(); }}
         />
         <button
-          className="bg-blue-600 text-white px-4 py-1 rounded disabled:opacity-50"
+          className="bg-primary text-white px-4 py-1 rounded disabled:opacity-50"
           onClick={sendMessage}
           disabled={loading || !input.trim()}
         >

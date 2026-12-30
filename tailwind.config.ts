@@ -11,7 +11,15 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
+      },
       colors: {
+        ink: { DEFAULT: "#005f99", deep: "#0b2f55" },
+        pink: "#ff48b0",
+        sun: "#ffe800",
+        paper: "#f4f1ea",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

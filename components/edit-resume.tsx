@@ -51,7 +51,7 @@ export function EditResume({ resumeId }: { resumeId: string }) {
 
   return (
     <div className="flex flex-col items-center justify-center gap-4 min-h-screen">
-      <p className="text-gray-600 dark:text-gray-300">{message}</p>
+      <p className="text-muted-foreground">{message}</p>
       {isLoaded && !isSignedIn && <AuthButton />}
       <Button variant="outline" asChild>
         <Link href="/dashboard">Back to dashboard</Link>

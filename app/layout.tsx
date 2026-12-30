@@ -1,11 +1,12 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Bricolage_Grotesque, Work_Sans } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 
-const inter = Inter({ subsets: ["latin"] })
+const sans = Work_Sans({ subsets: ["latin"], variable: "--font-sans" })
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" })
 
 export const metadata: Metadata = {
   title: "ATScribe - AI-Powered Resume Builder",
@@ -52,13 +53,12 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#2563eb" },
-    { media: "(prefers-color-scheme: dark)", color: "#1e40af" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1a2f" },
   ],
   viewport: {
     width: "device-width",
     initialScale: 1,
-    maximumScale: 1,
   },
   robots: {
     index: true,
@@ -80,7 +80,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-        <body className={inter.className}>
+        <body className={`${sans.variable} ${display.variable}`}>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             {children}
             <Toaster />

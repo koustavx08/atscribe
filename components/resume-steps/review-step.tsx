@@ -132,7 +132,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
     <div className="space-y-6">
       <div className="text-center">
         <h3 className="text-2xl font-bold mb-2">Review & Generate</h3>
-        <p className="text-gray-600 dark:text-gray-400">Review your resume and generate AI-optimized content</p>
+        <p className="text-muted-foreground">Review your resume and generate AI-optimized content</p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -165,7 +165,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
               {/* Personal Info */}
               <div>
                 <h4 className="font-semibold text-lg mb-2">{resumeData.personalInfo.fullName}</h4>
-                <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                <div className="text-sm text-muted-foreground space-y-1">
                   <p>
                     {resumeData.personalInfo.email} • {resumeData.personalInfo.phone}
                   </p>
@@ -197,11 +197,11 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
                       <div key={exp.id}>
                         <div className="flex justify-between items-start mb-1">
                           <h5 className="font-medium">{exp.position}</h5>
-                          <span className="text-sm text-gray-600 dark:text-gray-400">
+                          <span className="text-sm text-muted-foreground">
                             {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                           </span>
                         </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                        <p className="text-sm text-muted-foreground mb-2">
                           {exp.company} • {exp.location}
                         </p>
                         <div className="text-sm whitespace-pre-line">{exp.description}</div>
@@ -251,7 +251,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-purple-600" />
+                <Sparkles className="h-5 w-5 text-primary" />
                 AI Optimization
               </CardTitle>
               <CardDescription>Generate ATS-optimized content tailored to your target job</CardDescription>
@@ -292,7 +292,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
                   </div>
 
                   {/* AI Summary */}
-                  <Card className="bg-blue-50 dark:bg-blue-900/20">
+                  <Card className="bg-muted">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-sm">Professional Summary</CardTitle>
                     </CardHeader>
@@ -302,7 +302,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
                   </Card>
 
                   {/* AI Suggestions */}
-                  <Card className="bg-green-50 dark:bg-green-900/20">
+                  <Card className="bg-accent/30">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-sm">ATS Optimization Suggestions</CardTitle>
                     </CardHeader>
@@ -310,7 +310,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
                       <ul className="text-sm space-y-1">
                         {aiContent.suggestions.map((suggestion, index) => (
                           <li key={index} className="flex items-start gap-2">
-                            <span className="text-green-600 dark:text-green-400">•</span>
+                            <span className="text-foreground">•</span>
                             {suggestion}
                           </li>
                         ))}
@@ -319,7 +319,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
                   </Card>
 
                   {/* Enhanced Skills */}
-                  <Card className="bg-purple-50 dark:bg-purple-900/20">
+                  <Card className="bg-muted">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-sm">Recommended Skills</CardTitle>
                     </CardHeader>

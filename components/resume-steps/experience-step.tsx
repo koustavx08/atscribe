@@ -122,7 +122,7 @@ export function ExperienceStep({ data, onUpdate }: ExperienceStepProps) {
                 placeholder="• Developed and maintained web applications using React and Node.js\n• Collaborated with cross-functional teams to deliver features\n• Improved application performance by 30%"
                 rows={5}
               />
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 Use bullet points to describe your achievements and responsibilities. Focus on quantifiable results.
               </p>
               <ResumeSectionChat

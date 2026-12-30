@@ -62,7 +62,7 @@ export function JobDescriptionStep({ data, onUpdate }: JobDescriptionStepProps) 
     <div className="space-y-6">
       <div className="text-center">
         <h3 className="text-lg font-semibold mb-2">Upload Job Description</h3>
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="text-muted-foreground">
           Upload the job description you&apos;re targeting to get AI-optimized resume suggestions
         </p>
       </div>
@@ -77,10 +77,10 @@ export function JobDescriptionStep({ data, onUpdate }: JobDescriptionStepProps) 
           <CardDescription>Upload a PDF or text file containing the job description</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center">
+          <div className="border-2 border-dashed border-border rounded-lg p-6 text-center">
             <input ref={fileInputRef} type="file" accept=".pdf,.txt" onChange={handleFileUpload} className="hidden" />
-            <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+            <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+            <p className="text-sm text-muted-foreground mb-4">
               Drag and drop your file here, or click to browse
             </p>
             <Button onClick={() => fileInputRef.current?.click()} disabled={isUploading} variant="outline">
@@ -111,19 +111,19 @@ export function JobDescriptionStep({ data, onUpdate }: JobDescriptionStepProps) 
           rows={12}
           className="min-h-[300px]"
         />
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-muted-foreground">
           Include the complete job posting with requirements, responsibilities, and qualifications for best results.
         </p>
       </div>
 
       {data && (
-        <Card className="bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800">
+        <Card className="bg-accent/30 border-border">
           <CardContent className="pt-6">
-            <div className="flex items-center gap-2 text-green-800 dark:text-green-200">
+            <div className="flex items-center gap-2 text-foreground">
               <FileText className="h-5 w-5" />
               <span className="font-medium">Job description loaded</span>
             </div>
-            <p className="text-sm text-green-700 dark:text-green-300 mt-1">
+            <p className="text-sm text-foreground mt-1">
               {data.length} characters • Ready for AI optimization
             </p>
           </CardContent>
