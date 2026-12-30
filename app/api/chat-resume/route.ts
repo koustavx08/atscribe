@@ -1,4 +1,5 @@
 import { streamText } from "ai"
+import { checkAiRateLimit } from "@/lib/rate-limit"
 import { google } from "@ai-sdk/google"
 import type { NextRequest } from "next/server"
 import { auth } from "@clerk/nextjs/server"
@@ -10,6 +11,9 @@ export async function POST(request: NextRequest) {
     if (!userId) {
       return new Response("Unauthorized", { status: 401 })
     }
+
+    const limited = await checkAiRateLimit(userId)
+    if (limited) return limited
 
     const { messages, resumeContext } = await request.json()
 

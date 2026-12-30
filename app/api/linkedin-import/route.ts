@@ -1,4 +1,5 @@
 import { generateObject } from "ai"
+import { checkAiRateLimit } from "@/lib/rate-limit"
 import { google } from "@ai-sdk/google"
 import { auth } from "@clerk/nextjs/server"
 import { type NextRequest, NextResponse } from "next/server"
@@ -40,6 +41,9 @@ export async function POST(request: NextRequest) {
   try {
     const { userId } = await auth()
     if (!userId) return fail("Unauthorized", 401)
+
+    const limited = await checkAiRateLimit(userId)
+    if (limited) return limited
 
     const file = (await request.formData().catch(() => null))?.get("file")
     if (!(file instanceof File)) return fail("Please upload your LinkedIn profile as a PDF.", 400)

@@ -40,7 +40,11 @@ export const ResumeSectionChat: React.FC<ResumeSectionChatProps> = ({
       });
       if (!res.ok) {
         throw new Error(
-          res.status === 401 ? 'Sign in to use the AI assistant.' : 'The AI request failed. Please try again.'
+          res.status === 401
+            ? 'Sign in to use the AI assistant.'
+            : res.status === 429
+              ? 'Too many AI requests. Please try again later.'
+              : 'The AI request failed. Please try again.'
         );
       }
       const data = await res.json();

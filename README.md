@@ -319,7 +319,7 @@ All API endpoints require authentication via Clerk. Include the session token in
 ### ⏱️ Rate Limits
 
 - **General API** - 100 requests per 15 minutes
-- **AI endpoints** - 10 requests per hour
+- **AI endpoints** - 30 requests per hour per user
 - **File uploads** - 20 requests per hour
 
 ### 🛠️ Key Endpoints

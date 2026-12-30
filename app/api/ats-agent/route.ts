@@ -1,4 +1,5 @@
 import { generateObject } from 'ai';
+import { checkAiRateLimit } from "@/lib/rate-limit"
 import { google } from '@ai-sdk/google';
 import { auth } from '@clerk/nextjs/server';
 import { NextRequest, NextResponse } from 'next/server';
@@ -39,6 +40,9 @@ export async function POST(req: NextRequest) {
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+
+  const limited = await checkAiRateLimit(userId)
+  if (limited) return limited
 
   try {
     const { resume, job }: { resume: ResumeInput; job: JobDescriptionInput } = await req.json();
