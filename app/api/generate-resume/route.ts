@@ -89,7 +89,7 @@ export async function POST(request: NextRequest) {
     let result
     let lastError
 
-    // Try with primary model first (gemini-1.5-pro)
+    // Try with primary model first (gemini-3.8-flash)
     try {
       result = await generateObject({
         model: google(AI_CONFIG.PRIMARY_MODEL),

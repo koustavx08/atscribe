@@ -1,10 +1,10 @@
 // AI Configuration
 export const AI_CONFIG = {
   // Primary model (higher quality, higher cost)
-  PRIMARY_MODEL: "gemini-1.5-pro",
+  PRIMARY_MODEL: "gemini-3.8-flash",
   
   // Fallback model (faster, lower cost)
-  FALLBACK_MODEL: "gemini-1.5-flash",
+  FALLBACK_MODEL: "gemini-3.5-flash-lite",
   
   // Retry settings
   MAX_RETRIES: 3,

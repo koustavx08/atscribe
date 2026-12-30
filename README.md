@@ -343,12 +343,12 @@ If you encounter "API quota exceeded" errors when generating AI content:
 
 - **Quota Limit** - Google Gemini API has free tier limits (15 requests per minute, 1500 requests per day)
 - **Rate Limiting** - The API enforces rate limits to prevent abuse
-- **Model Differences** - `gemini-1.5-pro` has stricter limits than `gemini-1.5-flash`
+- **Model Differences** - `gemini-3.8-flash` has stricter limits than `gemini-3.5-flash-lite`
 
 #### 💡 Solutions
 
 1. **Wait and Retry** - The error message includes a `retryAfter` time
-2. **Automatic Fallback** - The app automatically tries `gemini-1.5-flash` if `gemini-1.5-pro` fails
+2. **Automatic Fallback** - The app automatically tries `gemini-3.5-flash-lite` if `gemini-3.8-flash` fails
 3. **Upgrade Your Plan** - Visit [Google AI Studio](https://ai.google.dev/) for higher quotas
 4. **Optimize API Usage** - Built-in optimizations include automatic retry and model fallback
 
@@ -358,8 +358,8 @@ You can modify AI behavior in `lib/config/ai.ts`:
 
 ```typescript
 export const AI_CONFIG = {
-  PRIMARY_MODEL: "gemini-1.5-pro",    // High quality, lower quota
-  FALLBACK_MODEL: "gemini-1.5-flash", // Faster, higher quota
+  PRIMARY_MODEL: "gemini-3.8-flash",    // High quality, lower quota
+  FALLBACK_MODEL: "gemini-3.5-flash-lite", // Faster, higher quota
   MAX_RETRIES: 3,
   DEFAULT_RETRY_AFTER: 60, // seconds
 }

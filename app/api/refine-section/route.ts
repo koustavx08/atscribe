@@ -41,9 +41,9 @@ Please provide only the improved/revised content for the ${sectionType} section:
     }
 
     const model = new ChatGoogleGenerativeAI({
-      model: 'gemini-pro',
+      model: 'gemini-3.8-flash',
       temperature: 0.7,
-      maxOutputTokens: 512,
+      maxOutputTokens: 4096,
     });
 
     // Get response from the model

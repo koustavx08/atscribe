@@ -40,9 +40,9 @@ export async function POST(req: NextRequest) {
   // Set up Gemini via LangChain
   const model = new ChatGoogleGenerativeAI({
     apiKey: process.env.GOOGLE_API_KEY!,
-    model: 'gemini-pro',
+    model: 'gemini-3.8-flash',
     temperature: 0.7,
-    maxOutputTokens: 1024,
+    maxOutputTokens: 4096,
   });
 
   const chain = RunnableSequence.from([prompt, model]);
