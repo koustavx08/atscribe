@@ -108,7 +108,7 @@ export function ReviewStep({ resumeData, onUpdate }: ReviewStepProps) {
       if (aiExp) {
         return {
           ...exp,
-          description: aiExp.bulletPoints.join("\n• "),
+          description: aiExp.bulletPoints.map((point) => `• ${point.replace(/^[•*-]\s*/, "")}`).join("\n"),
         }
       }
       return exp
