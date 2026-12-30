@@ -1,11 +1,11 @@
 import { generateText, Output } from "ai"
 import { checkAiRateLimit } from "@/lib/rate-limit"
-import { google } from "@ai-sdk/google"
+import { model } from "@/lib/ai"
 import { type NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
-import { auth } from "@clerk/nextjs/server"
-import connectDB from "@/lib/mongoose"
-import ResumeGeneration from "@/lib/models/ResumeGeneration"
+import { getUserId } from "@/lib/auth/server"
+import { db } from "@/lib/db"
+import { resumeGenerations } from "@/lib/db/schema"
 import { AI_CONFIG } from "@/lib/config/ai"
 
 // Helper function to check if error is quota-related
@@ -55,7 +55,7 @@ const resumeSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
-    const { userId } = await auth()
+    const userId = await getUserId()
 
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -93,10 +93,10 @@ export async function POST(request: NextRequest) {
     let result
     let lastError
 
-    // Try with primary model first (gemini-3.8-flash)
+    // Try with primary model first 
     try {
       result = await generateText({
-        model: google(AI_CONFIG.PRIMARY_MODEL),
+        model: model(),
         output: Output.object({ schema: resumeSchema }),
         prompt,
       })
@@ -109,7 +109,7 @@ export async function POST(request: NextRequest) {
         try {
           console.log(`Quota exceeded for ${AI_CONFIG.PRIMARY_MODEL}, trying ${AI_CONFIG.FALLBACK_MODEL}...`)
           result = await generateText({
-            model: google(AI_CONFIG.FALLBACK_MODEL),
+            model: model(AI_CONFIG.FALLBACK_MODEL),
             output: Output.object({ schema: resumeSchema }),
             prompt,
           })
@@ -142,17 +142,12 @@ export async function POST(request: NextRequest) {
       throw lastError
     }
 
-    // Store the generated content in MongoDB
-    await connectDB()
-
-    const resumeGeneration = new ResumeGeneration({
+    await db.insert(resumeGenerations).values({
       userId,
       originalData: resumeData,
       jobDescription,
       generatedContent: result.output,
     })
-
-    await resumeGeneration.save()
 
     return NextResponse.json({ success: true, data: result.output })
   } catch (error) {

@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkAiRateLimit } from "@/lib/rate-limit"
-import { auth } from '@clerk/nextjs/server';
+import { getUserId } from "@/lib/auth/server"
 import { generateText } from 'ai';
-import { google } from '@ai-sdk/google';
-import { AI_CONFIG } from '@/lib/config/ai';
+import { model } from "@/lib/ai"
 
 // Types for request/response
 interface RefineSectionRequest {
@@ -15,7 +14,7 @@ interface RefineSectionRequest {
 
 export async function POST(req: NextRequest) {
   try {
-    const { userId } = await auth();
+    const userId = await getUserId();
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -41,13 +40,8 @@ User: ${userMessage}
 
 Please provide only the improved/revised content for the ${sectionType} section:`;
 
-    // Set up Gemini model
-    if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
-      throw new Error('Google Generative AI API key not configured');
-    }
-
     const { text } = await generateText({
-      model: google(AI_CONFIG.PRIMARY_MODEL),
+      model: model(),
       prompt,
       temperature: 0.7,
       maxOutputTokens: 4096,

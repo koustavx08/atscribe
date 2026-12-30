@@ -17,6 +17,7 @@ const protectedRoutes = [
   ["get", "/api/resumes"],
   ["post", "/api/resumes"],
   ["get", "/api/resumes/abc"],
+  ["post", "/api/resumes/live"],
   ["post", "/api/ats-agent"],
   ["post", "/api/chat-resume"],
   ["post", "/api/generate-resume"],

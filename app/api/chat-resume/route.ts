@@ -1,12 +1,12 @@
 import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream } from "ai"
 import { checkAiRateLimit } from "@/lib/rate-limit"
-import { google } from "@ai-sdk/google"
+import { model } from "@/lib/ai"
 import type { NextRequest } from "next/server"
-import { auth } from "@clerk/nextjs/server"
+import { getUserId } from "@/lib/auth/server"
 
 export async function POST(request: NextRequest) {
   try {
-    const { userId } = await auth()
+    const userId = await getUserId()
 
     if (!userId) {
       return new Response("Unauthorized", { status: 401 })
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     `
 
     const result = streamText({
-      model: google("gemini-3.8-flash"),
+      model: model(),
       instructions: systemPrompt,
       messages: await convertToModelMessages(messages),
     })
