@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     `
 
     const result = streamText({
-      model: google("gemini-1.5-pro"),
+      model: google("gemini-3.8-flash"),
       system: systemPrompt,
       messages,
     })
