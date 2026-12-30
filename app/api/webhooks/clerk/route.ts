@@ -57,18 +57,21 @@ export async function POST(req: Request) {
     try {
       await connectDB()
 
-      const user = new User({
-        clerkId: id,
-        email: email_addresses[0]?.email_address,
-        firstName: first_name,
-        lastName: last_name,
-        imageUrl: image_url,
-      })
-
-      await user.save()
-      console.log("User created in MongoDB:", user)
+      // Upsert so that a redelivered event does not fail on the unique index
+      await User.findOneAndUpdate(
+        { clerkId: id },
+        {
+          email: email_addresses[0]?.email_address,
+          firstName: first_name,
+          lastName: last_name,
+          imageUrl: image_url,
+        },
+        { upsert: true },
+      )
+      console.log("User created in MongoDB")
     } catch (error) {
       console.error("Error creating user in MongoDB:", error)
+      return new Response("Database error", { status: 500 })
     }
   }
 
@@ -90,6 +93,7 @@ export async function POST(req: Request) {
       console.log("User updated in MongoDB")
     } catch (error) {
       console.error("Error updating user in MongoDB:", error)
+      return new Response("Database error", { status: 500 })
     }
   }
 
@@ -103,6 +107,7 @@ export async function POST(req: Request) {
       console.log("User deleted from MongoDB")
     } catch (error) {
       console.error("Error deleting user from MongoDB:", error)
+      return new Response("Database error", { status: 500 })
     }
   }
 
