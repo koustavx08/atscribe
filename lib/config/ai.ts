@@ -1,10 +1,11 @@
 // AI Configuration
 export const AI_CONFIG = {
+  // Neon AI Gateway model IDs
   // Primary model (higher quality, higher cost)
-  PRIMARY_MODEL: "gemini-3.8-flash",
+  PRIMARY_MODEL: "llama-4-maverick",
   
   // Fallback model (faster, lower cost)
-  FALLBACK_MODEL: "gemini-3.5-flash-lite",
+  FALLBACK_MODEL: "gpt-oss-20b",
   
   // Retry settings
   MAX_RETRIES: 3,

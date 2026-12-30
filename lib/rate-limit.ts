@@ -1,6 +1,7 @@
+import { sql } from "drizzle-orm"
 import { NextResponse } from "next/server"
-import connectDB from "@/lib/mongoose"
-import RateLimit from "@/lib/models/RateLimit"
+import { db } from "@/lib/db"
+import { rateLimits } from "@/lib/db/schema"
 
 const LIMIT = 30
 const WINDOW_MS = 60 * 60 * 1000
@@ -12,12 +13,11 @@ export async function checkAiRateLimit(userId: string) {
   const windowStart = now - (now % WINDOW_MS)
 
   try {
-    await connectDB()
-    const entry = await RateLimit.findOneAndUpdate(
-      { _id: `${userId}:${windowStart}` },
-      { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date(windowStart + WINDOW_MS) } },
-      { upsert: true, new: true },
-    )
+    const [entry] = await db
+      .insert(rateLimits)
+      .values({ key: `${userId}:${windowStart}`, count: 1, expiresAt: new Date(windowStart + WINDOW_MS) })
+      .onConflictDoUpdate({ target: rateLimits.key, set: { count: sql`${rateLimits.count} + 1` } })
+      .returning({ count: rateLimits.count })
     if (entry.count <= LIMIT) return null
   } catch (error) {
     // A database problem should not take the AI features down

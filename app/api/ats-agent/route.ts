@@ -1,10 +1,9 @@
-import { generateObject } from 'ai';
+import { generateText, Output } from 'ai';
 import { checkAiRateLimit } from "@/lib/rate-limit"
-import { google } from '@ai-sdk/google';
-import { auth } from '@clerk/nextjs/server';
+import { model } from "@/lib/ai"
+import { getUserId } from "@/lib/auth/server"
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { AI_CONFIG } from '@/lib/config/ai';
 
 // Define the expected input structure
 type Experience = {
@@ -36,7 +35,7 @@ const resultSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const { userId } = await auth();
+  const userId = await getUserId();
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -47,9 +46,9 @@ export async function POST(req: NextRequest) {
   try {
     const { resume, job }: { resume: ResumeInput; job: JobDescriptionInput } = await req.json();
 
-    const { object } = await generateObject({
-      model: google(AI_CONFIG.PRIMARY_MODEL),
-      schema: resultSchema,
+    const { output } = await generateText({
+      model: model(),
+      output: Output.object({ schema: resultSchema }),
       prompt: `You are an expert resume writer and ATS optimization specialist. Given the resume data and job description below, write a professional summary tailored to the job, and up to 3 bullet points per experience focused on impact, skills and relevance.
 
 Resume Data:
@@ -59,7 +58,7 @@ Job Description:
 ${JSON.stringify(job)}`,
     });
 
-    return NextResponse.json(object);
+    return NextResponse.json(output);
   } catch (error) {
     console.error('ATS agent error:', error);
     return NextResponse.json({ error: 'Failed to generate content' }, { status: 500 });

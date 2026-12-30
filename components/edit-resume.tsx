@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { useUser } from "@clerk/nextjs"
+import { authClient } from "@/lib/auth/client"
 import { AuthButton } from "@/components/auth-button"
 import { Button } from "@/components/ui/button"
 import { ResumeBuilder } from "@/components/resume-builder"
@@ -10,7 +10,9 @@ import { toResumeData } from "@/lib/resume"
 import type { ResumeData } from "@/types/resume"
 
 export function EditResume({ resumeId }: { resumeId: string }) {
-  const { isLoaded, isSignedIn } = useUser()
+  const { data: session, isPending } = authClient.useSession()
+  const isLoaded = !isPending
+  const isSignedIn = !!session?.user
   const [resume, setResume] = useState<{ title: string; data: ResumeData } | null>(null)
   const [error, setError] = useState("")
 

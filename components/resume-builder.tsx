@@ -72,9 +72,9 @@ export function ResumeBuilder({ resumeId, initialTitle = "", initialData }: Resu
 			const result = await response.json()
 			setTitle(finalTitle)
 			if (!savedId) {
-				setSavedId(result.resume._id)
+				setSavedId(result.resume.id)
 				// Update the address without remounting, so the current step is kept
-				window.history.replaceState(null, "", `/resume/edit/${result.resume._id}`)
+				window.history.replaceState(null, "", `/resume/edit/${result.resume.id}`)
 			}
 			toast({ title: "Resume saved" })
 		} catch (error) {

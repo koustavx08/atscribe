@@ -1,13 +1,14 @@
 "use client"
 
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { SignInButton, useUser, UserButton } from "@clerk/nextjs"
-import { LogIn } from "lucide-react"
+import { authClient } from "@/lib/auth/client"
+import { LogIn, LogOut } from "lucide-react"
 
 export function AuthButton() {
-  const { isSignedIn, user, isLoaded } = useUser()
+  const { data: session, isPending } = authClient.useSession()
 
-  if (!isLoaded) {
+  if (isPending) {
     return (
       <Button variant="ghost" size="sm" disabled>
         Loading...
@@ -15,21 +16,29 @@ export function AuthButton() {
     )
   }
 
-  if (!isSignedIn) {
+  if (!session?.user) {
     return (
-      <SignInButton mode="modal">
-        <Button size="sm">
+      <Button size="sm" asChild>
+        <Link href="/auth/sign-in">
           <LogIn className="h-4 w-4 mr-2" />
           Sign In
-        </Button>
-      </SignInButton>
+        </Link>
+      </Button>
     )
+  }
+
+  const signOut = async () => {
+    await authClient.signOut()
+    window.location.assign("/")
   }
 
   return (
     <div className="flex items-center space-x-2">
-      <span className="text-sm text-gray-600 dark:text-gray-300">{user.emailAddresses[0]?.emailAddress}</span>
-      <UserButton afterSignOutUrl="/" />
+      <span className="text-sm text-gray-600 dark:text-gray-300">{session.user.email}</span>
+      <Button variant="ghost" size="sm" onClick={signOut}>
+        <LogOut className="h-4 w-4 mr-2" />
+        Sign Out
+      </Button>
     </div>
   )
 }
